@@ -256,6 +256,7 @@ function ATT:PLAYER_LOGIN()
     self.optionsID = ns.CreateOptions(self, {
         { "/ttt", L["CMD_DESC_OPEN"] },
         { Command(L["CMD_AI"]), L["CMD_DESC_AI"] },
+        { Command(L["CMD_EXPORT"]), L["CMD_DESC_EXPORT"] },
         { L["USAGE_INVITE"], L["CMD_DESC_CHALLENGE"] },
         { Command(L["CMD_ACCEPT"]), L["CMD_DESC_ACCEPT"] },
         { Command(L["CMD_CANCEL"]), L["CMD_DESC_CANCEL"] },
@@ -828,6 +829,7 @@ function ATT:HandleSlashCommand(msg)
         print(L["USAGE"])
         print(L["USAGE_INVITE"])
         print(Command(L["CMD_AI"]))
+        print(Command(L["CMD_EXPORT"]))
         print(Command(L["CMD_ACCEPT"]))
         print(Command(L["CMD_CANCEL"]))
         print(Command(L["CMD_ACCEPT"], L["CMD_PAID"]))
@@ -839,6 +841,9 @@ function ATT:HandleSlashCommand(msg)
 
     if IsCommand(cmd, L["CMD_AI"], "ai") then
         self:StartAIGame()
+        return
+    elseif IsCommand(cmd, L["CMD_EXPORT"], "export") then
+        StaticPopup_Show("ATT_EXPORT", L["EXPORT_TEXT"], nil, ns.ExportHistory(GetMyName(), ATT_Data.history))
         return
     elseif IsCommand(cmd, L["CMD_ACCEPT"], "accept") then
         self:AcceptInvite()
@@ -922,6 +927,26 @@ end
 -----------------------------------------
 -- RENDIRSE Y TABLAS
 -----------------------------------------
+-- /ttt export: el código del historial (Core/Export.lua), seleccionado para copiarlo
+StaticPopupDialogs["ATT_EXPORT"] = {
+    text = "%s",
+    button1 = OKAY,
+    hasEditBox = true,
+    editBoxWidth = 350,
+    maxLetters = 0, -- sin límite: el historial guarda todas las partidas
+    OnShow = function(self, code)
+        local box = self.editBox or self.EditBox
+        box:SetText(code)
+        box:HighlightText()
+        box:SetFocus()
+    end,
+    EditBoxOnEnterPressed = function(self) self:GetParent():Hide() end,
+    EditBoxOnEscapePressed = function(self) self:GetParent():Hide() end,
+    timeout = 0,
+    whileDead = true,
+    hideOnEscape = true,
+}
+
 StaticPopupDialogs["ATT_SURRENDER"] = {
     text = "%s",
     button1 = YES,
