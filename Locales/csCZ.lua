@@ -160,3 +160,7 @@ L["PAD_CLOSE"] = "Zavřít"
 L["PAD_BACK"] = "Zpět"
 L["PAD_CLOSE_MENU"] = "Zavřít nabídku"
 L["PAD_SCROLL"] = "Posunout"
+
+L["CMD_EXPORT"] = "exportovat"
+L["CMD_DESC_EXPORT"] = "Zobrazí kód s historií tvých her k importu na wow.pirson.dev."
+L["EXPORT_TEXT"] = "Zkopíruj tento kód (Ctrl+C) a vlož ho na wow.pirson.dev, stránka Azeroth Tic-Tac-Toe:"

@@ -160,3 +160,7 @@ L["PAD_CLOSE"] = "關閉"
 L["PAD_BACK"] = "返回"
 L["PAD_CLOSE_MENU"] = "關閉選單"
 L["PAD_SCROLL"] = "捲動"
+
+L["CMD_EXPORT"] = "匯出"
+L["CMD_DESC_EXPORT"] = "顯示包含你的對局紀錄的代碼，可匯入 wow.pirson.dev。"
+L["EXPORT_TEXT"] = "複製此代碼（Ctrl+C）並貼到 wow.pirson.dev 的 Azeroth Tic-Tac-Toe 頁面："

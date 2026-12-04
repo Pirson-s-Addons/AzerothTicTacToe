@@ -160,3 +160,7 @@ L["PAD_CLOSE"] = "閉じる"
 L["PAD_BACK"] = "戻る"
 L["PAD_CLOSE_MENU"] = "メニューを閉じる"
 L["PAD_SCROLL"] = "スクロール"
+
+L["CMD_EXPORT"] = "エクスポート"
+L["CMD_DESC_EXPORT"] = "wow.pirson.dev にインポートできる対戦履歴のコードを表示します。"
+L["EXPORT_TEXT"] = "このコードをコピー（Ctrl+C）して、wow.pirson.dev の Azeroth Tic-Tac-Toe ページに貼り付けてください："

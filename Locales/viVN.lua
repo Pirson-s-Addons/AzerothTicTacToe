@@ -160,3 +160,7 @@ L["PAD_CLOSE"] = "Đóng"
 L["PAD_BACK"] = "Quay lại"
 L["PAD_CLOSE_MENU"] = "Đóng menu"
 L["PAD_SCROLL"] = "Cuộn"
+
+L["CMD_EXPORT"] = "xuất"
+L["CMD_DESC_EXPORT"] = "Hiển thị mã chứa lịch sử ván đấu của bạn để nhập vào wow.pirson.dev."
+L["EXPORT_TEXT"] = "Sao chép mã này (Ctrl+C) và dán vào wow.pirson.dev, trang Azeroth Tic-Tac-Toe:"

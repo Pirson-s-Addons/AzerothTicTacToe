@@ -160,3 +160,7 @@ L["PAD_CLOSE"] = "إغلاق"
 L["PAD_BACK"] = "رجوع"
 L["PAD_CLOSE_MENU"] = "إغلاق القائمة"
 L["PAD_SCROLL"] = "تمرير"
+
+L["CMD_EXPORT"] = "تصدير"
+L["CMD_DESC_EXPORT"] = "يعرض رمزًا يحتوي على سجل مبارياتك لاستيراده في wow.pirson.dev."
+L["EXPORT_TEXT"] = "انسخ هذا الرمز (Ctrl+C) والصقه في wow.pirson.dev، صفحة Azeroth Tic-Tac-Toe:"

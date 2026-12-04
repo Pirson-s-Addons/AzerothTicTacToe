@@ -160,3 +160,7 @@ L["PAD_CLOSE"] = "Stäng"
 L["PAD_BACK"] = "Tillbaka"
 L["PAD_CLOSE_MENU"] = "Stäng menyn"
 L["PAD_SCROLL"] = "Rulla"
+
+L["CMD_EXPORT"] = "exportera"
+L["CMD_DESC_EXPORT"] = "Visar en kod med din spelhistorik att importera på wow.pirson.dev."
+L["EXPORT_TEXT"] = "Kopiera koden (Ctrl+C) och klistra in den på wow.pirson.dev, sidan Azeroth Tic-Tac-Toe:"
