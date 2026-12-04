@@ -127,6 +127,7 @@ Locales/viVN.lua
 Locales/csCZ.lua
 UI/GamepadNav.lua
 Core/AI.lua
+Core/Export.lua
 Core/AzerothTicTacToe.lua
 UI/About.lua
 UI/Options.lua

@@ -14,4 +14,5 @@ for path in sorted(glob.glob("**/*.lua", recursive=True)):
 print("SYNTAX OK" if bad == 0 else f"{bad} ficheros con errores")
 if bad:
     sys.exit(1)
-lua.execute(open("Tests/ai.lua", encoding="utf-8").read())
+for test in ("Tests/ai.lua", "Tests/export.lua"):
+    lua.execute(open(test, encoding="utf-8").read())
