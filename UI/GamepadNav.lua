@@ -52,6 +52,10 @@ local bound = false
 -- GAME_PAD_ACTIVE_CHANGED; sin mando, la ventana se usa como cualquier otra.
 local active = false
 ns.GamepadActive = function() return active end
+-- Con ConsolePort el mando ya lleva su propio cursor por todas las ventanas: no se le quita
+local function OtherPadAddon()
+    return C_AddOns and C_AddOns.IsAddOnLoaded and C_AddOns.IsAddOnLoaded("ConsolePort") and true or false
+end
 
 local owner = CreateFrame("Frame")
 local nav = CreateFrame("Button", (ADDON_NAME:gsub("%W", "")) .. "PadNav", UIParent)
@@ -265,7 +269,8 @@ end
 -- objeto), directo a el. Pulsarlo desde nuestro codigo lo bloquearia el juego.
 local function BindConfirm(o)
     if not bound or InCombatLockdown() then return end
-    local secure = o and o.IsProtected and o:IsProtected() and o:GetName()
+    -- boton de accion seguro (tambien el Insecure..., que lanza una macro): pulsarlo desde aqui lo bloquea
+    local secure = o and ((o.IsProtected and o:IsProtected()) or (o.GetAttribute and o:GetAttribute("type"))) and o:GetName()
     if secure then SetOverrideBindingClick(owner, true, CONFIRM, secure, "LeftButton")
     else SetOverrideBindingClick(owner, true, CONFIRM, nav:GetName(), "CLICK") end
 end
@@ -445,8 +450,16 @@ stickFrame:SetScript("OnUpdate", function(_, elapsed)
     end
 end)
 
+-- Marcos del juego que, abiertos, no dejan poner nuestros atajos (abajo, junto a Watch)
+local pausers = {}
+local function Paused()
+    for _, f in ipairs(pausers) do
+        if f:IsShown() and (not f.HasFocus or f:HasFocus()) then return true end
+    end
+end
+
 local function Bind()
-    if bound or InCombatLockdown() or not active then return end
+    if bound or InCombatLockdown() or not active or Paused() then return end
     for key, action in pairs(KEYS) do SetOverrideBindingClick(owner, true, key, nav:GetName(), action) end
     bound = true
     BindConfirm(current)
@@ -471,11 +484,32 @@ owner:RegisterEvent("PLAYER_REGEN_ENABLED")
 owner:RegisterEvent("GAME_PAD_ACTIVE_CHANGED")
 owner:SetScript("OnEvent", function(_, event, isActive)
     if event == "GAME_PAD_ACTIVE_CHANGED" then
-        active = isActive == true
+        active = isActive == true and not OtherPadAddon()
         if not active then Release() elseif Window() then Bind() UpdateBar() end
     elseif event == "PLAYER_REGEN_DISABLED" then Release()
     elseif Window() then Bind() UpdateBar() end
 end)
+
+-- Con el menu de Esc, el chat o una ventana emergente del juego abiertos, la navegacion del
+-- juego recorre los atajos de mando: los nuestros contaminan su destino de interaccion y da
+-- ADDON_ACTION_FORBIDDEN en SetPreferredGamepadInteractTarget. Se sueltan mientras haya uno
+-- abierto y vuelven al cerrarse el ultimo.
+local function Pause() if bound and not InCombatLockdown() then Release() end end
+local function Resume() if Window() and active and not bound and not Paused() then Bind() UpdateBar() end end
+local function Watch(f, open, close)
+    if not (f and f.HookScript) then return end
+    pausers[#pausers + 1] = f
+    f:HookScript(open, Pause)
+    -- al soltar el foco aun lo tiene: se mira en el siguiente fotograma
+    f:HookScript(close, function() C_Timer.After(0, Resume) end)
+end
+Watch(GameMenuFrame, "OnShow", "OnHide")
+for i = 1, (STATICPOPUP_NUMDIALOGS or 4) do Watch(_G["StaticPopup" .. i], "OnShow", "OnHide") end
+for i = 1, (NUM_CHAT_WINDOWS or 10) do
+    local box = _G["ChatFrame" .. i .. "EditBox"]
+    Watch(box, "OnShow", "OnHide")
+    Watch(box, "OnEditFocusGained", "OnEditFocusLost")
+end
 
 -- Vigila la ventana con un hijo invisible: recibe OnShow/OnHide con ella y ningun SetScript
 -- posterior de la ventana lo pisa (un HookScript si). Devuelve ese hijo.
